@@ -72,6 +72,20 @@ omarchy restart shell
 
 Open a new terminal afterward so Readline and other shell-related settings are reloaded.
 
+### 4. Switch the Git remote to SSH
+
+Bootstrap clones this repository over HTTPS. To push using your GitHub SSH key,
+switch the checkout's `origin` to SSH.
+
+```bash
+cd "$HOME/Projects/dotfiles"
+git remote set-url origin git@github.com:sgruendel/dotfiles.git
+git remote get-url origin
+```
+
+This sets `url = git@github.com:sgruendel/dotfiles.git` under `[remote "origin"]`
+in `.git/config`.
+
 ## Preview before applying
 
 `mise bootstrap --from --dry-run` does not clone a missing checkout. To inspect the complete plan before changing
