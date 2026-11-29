@@ -87,25 +87,10 @@
           "id": "omarchy.tray"
         },
         {
+          "id": "omarchy.camera"
+        },
+        {
           "id": "omarchy.keyboard-layout"
-        },
-        {
-          "id": "sgruendel.sonos"
-        },
-        {
-          "id": "quickshell.spotify",
-          "deviceName": "Omarchy Spotify",
-          "idleShutdownMinutes": 15,
-          "showMiniPlayer": "On",
-          "shortcutPlayer": "Omarchy Music app",
-          "shortcutHints": "On",
-          "showTrackTitle": "On",
-          "showArtistName": "Off",
-          "scrollBarText": "Off",
-          "scrollSpeed": "1",
-          "maxBarTextWidth": "240",
-          "audioQuality": "320 kbps",
-          "searchHistory": "[]"
         },
         {
           "id": "akitaonrails.ai-usagebar",
@@ -118,10 +103,16 @@
           "id": "omarchy.bluetooth"
         },
         {
-          "id": "omarchy.network"
+          "id": "omarchy.mv7plus"
+        },
+        {
+          "id": "sgruendel.sonos"
         },
         {
           "id": "omarchy.audio"
+        },
+        {
+          "id": "omarchy.network"
         },
         {
           "id": "omarchy.monitor"
@@ -133,6 +124,26 @@
       "tray": [
         {
           "id": "superwhisper.panel"
+        },
+        {
+          "id": "quickshell.spotify",
+          "deviceName": "Omarchy Spotify",
+          "idleShutdownMinutes": 15,
+          "showMiniPlayer": "On",
+          "showVinylRecord": "Off",
+          "shortcutPlayer": "Omarchy Music app",
+          "shortcutHints": "On",
+          "showLyrics": "On",
+          "showArtwork": "On",
+          "showTrackTitle": "On",
+          "showArtistName": "Off",
+          "showPausedTrack": "On",
+          "scrollBarText": "Off",
+          "scrollSpeed": "1",
+          "maxBarTextWidth": "240",
+          "fixedBarWidth": "Off",
+          "audioQuality": "320 kbps",
+          "clientId": ""
         }
       ]
     }
@@ -140,13 +151,14 @@
   "dock": {
     "position": "bottom",
     "pinned": [
-      "org.gnome.Nautilus",
-      "chromium",
-      "foot",
+      "folio",
+      "omarchy-browser",
+      "omarchy-terminal",
       "omacalc",
       "omawrite",
-      "X",
-      "YouTube"
+      "hype",
+      "monologue",
+      "cliamp"
     ]
   },
   "plugins": [
