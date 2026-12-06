@@ -74,7 +74,7 @@ install_mise_tools() {
   mise use -g jactionlint
 }
 
-configure_omarchy_plugins() {
+install_omarchy_plugins() {
   local plugin
 
   for plugin in \
@@ -151,17 +151,26 @@ remove_whatsapp_slim() {
 }
 
 main() {
-  configure_omawarden
-  enable_syncthing
-  configure_openlogi
-  install_open_java_format
-  configure_bash
-  install_mise_tools
   omarchy font set 'CaskaydiaMono Nerd Font'
-  configure_omarchy_plugins
+
+  configure_omawarden
+  configure_bash
+  configure_openlogi
+
+  enable_syncthing
+
+  install_open_java_format
+  install_mise_tools
   install_microsoft_webapps
+  install_omarchy_plugins
+
   remove_unused_webapps
   remove_whatsapp_slim
+
+  # Run interactive SSH setup last so cancelling the prompt cannot skip other steps.
+  if ! systemctl is-enabled --quiet sshd.service || ! systemctl is-active --quiet sshd.service; then
+    omarchy setup security sshd
+  fi
 }
 
 if [[ ${BASH_SOURCE[0]} == "$0" ]]; then
