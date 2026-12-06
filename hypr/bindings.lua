@@ -27,6 +27,7 @@
 -- o.bind("SUPER + H", nil, "voxtype record toggle")
 -- o.bind("SUPER + PERIOD", nil, { panel = "omarchy.emojis" })
 
+local keyboard = require("default.hypr.keyboard")
 local paths = require("default.hypr.paths")
 
 hl.unbind("SUPER + SHIFT + C")
@@ -43,8 +44,8 @@ hl.unbind("SUPER + CTRL + P") -- unbind Power
 o.bind("SUPER + CTRL + P", "Color picker", "pkill hyprpicker || hyprpicker -a")
 
 -- omawarden
-hl.unbind("SUPER + SHIFT + slash") -- unbind 1Password
-o.bind("SUPER + SHIFT + slash", "Omarchy Bitwarden", "omarchy-shell shell toggle icyleaf.bitwarden")
+hl.unbind("SUPER + SHIFT + " .. keyboard.key("SLASH")) -- unbind 1Password
+o.bind("SUPER + SHIFT + " .. keyboard.key("SLASH"), "Omarchy Bitwarden", "omarchy-shell shell toggle icyleaf.bitwarden")
 
 o.window({ class = "org.quickshell", title = "(Bitwarden)" }, {
   float = true,
