@@ -87,6 +87,43 @@ configure_omarchy_plugins() {
   done
 }
 
+install_microsoft_webapps() {
+  local app
+  local applications="$HOME/.local/share/applications"
+  local profile="$HOME/.config/google-chrome-garmin"
+  local launcher profile_arg
+  local -a apps=(Outlook Word Excel PowerPoint Teams OneDrive)
+
+  mkdir -p -- "$profile"
+
+  for app in "${apps[@]}"; do
+    if [[ ! -f "$applications/Microsoft $app.desktop" ]]; then
+      omarchy install service microsoft
+      break
+    fi
+  done
+
+  # Escape the quoted Exec argument, then escape backslashes for the desktop file.
+  profile=${profile//\\/\\\\}
+  profile=${profile//\"/\\\"}
+  profile=${profile//\$/\\\$}
+  profile=${profile//\`/\\\`}
+  profile=${profile//%/%%}
+  profile_arg="\"--user-data-dir=$profile\""
+  profile_arg=${profile_arg//\\/\\\\}
+  # Escape the replacement string for sed.
+  profile_arg=${profile_arg//\\/\\\\}
+  profile_arg=${profile_arg//&/\\&}
+  profile_arg=${profile_arg//|/\\|}
+
+  for app in "${apps[@]}"; do
+    launcher="$applications/Microsoft $app.desktop"
+    sed -i --follow-symlinks \
+      -e '/^Exec=omarchy-launch-webapp / { s| "--user-data-dir=.*"$||; / --user-data-dir=/b; / "--user-data-dir=/b; s|$| '"$profile_arg"'|; }' \
+      "$launcher"
+  done
+}
+
 remove_unused_webapps() {
   local webapp
 
@@ -122,6 +159,7 @@ main() {
   install_mise_tools
   omarchy font set 'CaskaydiaMono Nerd Font'
   configure_omarchy_plugins
+  install_microsoft_webapps
   remove_unused_webapps
   remove_whatsapp_slim
 }
