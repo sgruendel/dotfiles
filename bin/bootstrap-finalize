@@ -95,7 +95,7 @@ install_omarchy_plugins() {
   done
 }
 
-install_microsoft_webapps() {
+install_garmin_webapps() {
   local app
   local applications="$HOME/.local/share/applications"
   local profile="$HOME/.config/google-chrome-garmin"
@@ -111,6 +111,12 @@ install_microsoft_webapps() {
     fi
   done
 
+  if [[ ! -f "$applications/HR Puls.desktop" ]]; then
+    omarchy webapp install 'HR Puls' \
+      'https://garmin.hrpuls.de/personalverwaltung/uebersicht.html' \
+      "$repo_root/omarchy/icons/hr-puls.png"
+  fi
+
   # Escape the quoted Exec argument, then escape backslashes for the desktop file.
   profile=${profile//\\/\\\\}
   profile=${profile//\"/\\\"}
@@ -124,8 +130,8 @@ install_microsoft_webapps() {
   profile_arg=${profile_arg//&/\\&}
   profile_arg=${profile_arg//|/\\|}
 
-  for app in "${apps[@]}"; do
-    launcher="$applications/Microsoft $app.desktop"
+  for app in "${apps[@]/#/Microsoft }" "HR Puls"; do
+    launcher="$applications/$app.desktop"
     sed -i --follow-symlinks \
       -e '/^Exec=omarchy-launch-webapp / { s| "--user-data-dir=.*"$||; / --user-data-dir=/b; / "--user-data-dir=/b; s|$| '"$profile_arg"'|; }' \
       "$launcher"
@@ -170,7 +176,7 @@ main() {
   install_open_java_format
   install_mise_tools
   install_coding_agents
-  install_microsoft_webapps
+  install_garmin_webapps
   install_omarchy_plugins
 
   remove_unused_webapps
