@@ -20,6 +20,7 @@
 "pacman:rclone" = "latest"
 "pacman:shellcheck" = "latest"
 "pacman:syncthing" = "latest"
+"pacman:ttf-cascadia-mono-nerd" = "latest"
 "pacman:viu" = "latest"
 "pacman:yazi" = "latest"
 

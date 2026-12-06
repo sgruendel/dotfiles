@@ -120,6 +120,7 @@ main() {
   install_open_java_format
   configure_bash
   install_mise_tools
+  omarchy font set 'CaskaydiaMono Nerd Font'
   configure_omarchy_plugins
   remove_unused_webapps
   remove_whatsapp_slim
