@@ -74,6 +74,14 @@ install_mise_tools() {
   mise use -g jactionlint
 }
 
+install_coding_agents() {
+  local agent
+
+  for agent in opencode claude codex; do
+    omarchy install ai cli "$agent"
+  done
+}
+
 install_omarchy_plugins() {
   local plugin
 
@@ -161,6 +169,7 @@ main() {
 
   install_open_java_format
   install_mise_tools
+  install_coding_agents
   install_microsoft_webapps
   install_omarchy_plugins
 
