@@ -6,7 +6,7 @@
   },
   "bar": {
     "position": "top",
-    "background": "opaque",
+    "background": "none",
     "layout": {
       "left": [
         {
@@ -41,9 +41,9 @@
             {
               "name": "Olathe",
               "zone": "America/Chicago",
+              "region": "Kansas, US",
               "lat": 38.8814,
               "lon": -94.81913,
-              "region": "Kansas, US",
               "people": [
                 "@garmin"
               ]
@@ -72,11 +72,11 @@
         {
           "id": "sgruendel.airq",
           "host": "airq-radon.fritz.box",
-          "serial": "15fff20fae",
-          "refreshSeconds": 30,
-          "radonWarning": 100,
           "indexGreenThreshold": 80,
-          "indexYellowThreshold": 60
+          "indexYellowThreshold": 60,
+          "radonWarning": 100,
+          "refreshSeconds": 30,
+          "serial": "15fff20fae"
         },
         {
           "id": "omarchy.system-update"
@@ -127,38 +127,40 @@
         },
         {
           "id": "quickshell.spotify",
+          "audioQuality": "320 kbps",
+          "clientId": "",
           "deviceName": "Omarchy Spotify",
+          "fixedBarWidth": "Off",
           "idleShutdownMinutes": 15,
-          "showMiniPlayer": "On",
-          "showVinylRecord": "Off",
-          "shortcutPlayer": "Omarchy Music app",
-          "shortcutHints": "On",
-          "showLyrics": "On",
-          "showArtwork": "On",
-          "showTrackTitle": "On",
-          "showArtistName": "Off",
-          "showPausedTrack": "On",
+          "maxBarTextWidth": "240",
           "scrollBarText": "Off",
           "scrollSpeed": "1",
-          "maxBarTextWidth": "240",
-          "fixedBarWidth": "Off",
-          "audioQuality": "320 kbps",
-          "clientId": ""
+          "shortcutHints": "On",
+          "shortcutPlayer": "Omarchy Music app",
+          "showArtistName": "Off",
+          "showArtwork": "On",
+          "showLyrics": "On",
+          "showMiniPlayer": "On",
+          "showPausedTrack": "On",
+          "showTrackTitle": "On",
+          "showVinylRecord": "Off"
         }
       ]
     }
   },
   "dock": {
     "position": "bottom",
+    "background": "auto",
+    "visibility": "off",
     "pinned": [
       "folio",
       "omarchy-browser",
       "omarchy-terminal",
+      "omarchy-agent",
       "omacalc",
       "omawrite",
-      "hype",
-      "monologue",
-      "cliamp"
+      "cliamp",
+      "Game Vibes"
     ]
   },
   "plugins": [
