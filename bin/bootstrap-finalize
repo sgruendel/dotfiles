@@ -184,7 +184,7 @@ main() {
 
   # Run interactive SSH setup last so cancelling the prompt cannot skip other steps.
   if ! systemctl is-enabled --quiet sshd.service || ! systemctl is-active --quiet sshd.service; then
-    omarchy setup security sshd
+    omarchy setup security sshd --gh-keys sgruendel
   fi
 }
 
