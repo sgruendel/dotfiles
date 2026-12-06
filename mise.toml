@@ -19,6 +19,7 @@
 "pacman:playerctl" = "latest"
 "pacman:rclone" = "latest"
 "pacman:shellcheck" = "latest"
+"pacman:signal-desktop" = "latest"
 "pacman:syncthing" = "latest"
 "pacman:ttf-cascadia-mono-nerd" = "latest"
 "pacman:viu" = "latest"
