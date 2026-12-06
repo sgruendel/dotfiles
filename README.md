@@ -13,6 +13,7 @@ Use Omarchy's Install menu to install the software that should remain managed by
 Mise installs [`ai-usagebar-bin`](https://github.com/akitaonrails/ai-usagebar),
 [`gitmux-bin`](https://github.com/arl/gitmux),
 [`mongodb-compass-bin`](https://www.mongodb.com/products/tools/compass),
+[`openlogi-bin`](https://github.com/AprilNEA/OpenLogi),
 [`sinuous`](https://github.com/abusch/sinuous), and
 [`tabularis-bin`](https://github.com/TabularisDB/tabularis) from the AUR as part of
 Bootstrap. It also installs `rclone`, `syncthing`, `git-delta`, `keepassxc`, `hyphen-de`,
@@ -48,8 +49,10 @@ This command:
 - installs Node.js, Java, and Go through Omarchy when needed;
 - configures Go's module cache under `~/.cache`;
 - replaces the managed files with symlinks into this repository;
+- removes the preinstalled Basecamp, HEY, and WhatsApp web-app launchers and the WhatsApp Slim browser extension;
 - creates the OMAwarden UWSM environment file;
 - enables and starts Syncthing as a user service;
+- configures the MX Mechanical Mini's Dictation, Emoji, Mic Mute, and Screen Capture keys and enables OpenLogi's agent;
 - starts browser-based GitHub authentication when needed; and
 - adds the dotfile aliases and functions to `~/.bashrc` if they are not already present.
 
@@ -85,6 +88,19 @@ git remote get-url origin
 
 This sets `url = git@github.com:sgruendel/dotfiles.git` under `[remote "origin"]`
 in `.git/config`.
+OpenLogi bindings are defined in `openlogi/bindings.toml` for the physical MX Mechanical Mini
+(`serial:2511scv1mvs8`): Dictation runs `omarchy dictation toggle`, Emoji runs
+`omarchy menu emoji`, Mic Mute runs `omarchy audio input mute`, and Screen Capture runs
+`omarchy capture screenshot`. For another keyboard,
+replace the device key with its physical key from `~/.config/openlogi/config.toml`.
+Bootstrap appends `openlogi/bindings.toml` directly to the local config when this keyboard
+has no bindings section yet. It creates a config on fresh installs and backs up existing
+configs as `config.toml.before-bootstrap.*` before appending. If the keyboard already has
+any bindings, Bootstrap leaves them untouched; edit those bindings in OpenLogi or its config.
+The bootstrap task restarts the agent to apply changes.
+Run Bootstrap from a terminal in your Hyprland session: it imports the current
+`HYPRLAND_INSTANCE_SIGNATURE` and `XDG_RUNTIME_DIR` into the systemd user manager before
+starting OpenLogi. These values belong to the current session and are not stored in dotfiles.
 
 ## Preview before applying
 
