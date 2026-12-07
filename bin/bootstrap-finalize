@@ -80,6 +80,9 @@ install_coding_agents() {
   for agent in opencode claude codex; do
     omarchy install ai cli "$agent"
   done
+
+  omarchy install ai herdr
+  omarchy install ai t3 code stable --no-launch
 }
 
 install_omarchy_plugins() {
