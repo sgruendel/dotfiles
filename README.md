@@ -6,27 +6,14 @@ Personal configuration for Omarchy, installed with [mise Bootstrap](https://mise
 
 ### 1. Install prerequisites
 
-Use Omarchy's Install menu to install the software that should remain managed by Omarchy.
-
-- Install Voxtype if it should be available on this machine.
-
-Mise installs [`ai-usagebar-bin`](https://github.com/akitaonrails/ai-usagebar),
-[`gitmux-bin`](https://github.com/arl/gitmux),
-[`mongodb-compass-bin`](https://www.mongodb.com/products/tools/compass),
-[`openlogi-bin`](https://github.com/AprilNEA/OpenLogi),
-[`sinuous`](https://github.com/abusch/sinuous), and
-[`tabularis-bin`](https://github.com/TabularisDB/tabularis) from the AUR as part of
-Bootstrap. It also installs `rclone`, `syncthing`, `git-delta`, `keepassxc`, `hyphen-de`,
-`shellcheck`, `meld`, `yazi`, `7zip`, and `playerctl` from the Arch repositories.
-
-Node.js, Java, and Go are installed through Omarchy when they are not already present. Go's
-module cache is configured at `~/.cache/go`. VS Code is also installed through Omarchy when
-needed. Herdr App is installed from its
-[official release installer](https://releases.herdr.dev/app/install.sh) when missing.
+Install Voxtype from Omarchy's Install menu if you want to use it. Bootstrap links its
+configuration. The AUR and Arch packages installed by Bootstrap are listed in
+[`mise.toml`](mise.toml).
 
 ### 2. Bootstrap
 
-Run this from a terminal:
+Run the following from a terminal in your Hyprland session so Bootstrap can pass the
+session environment to the OpenLogi agent.
 
 ```bash
 mkdir -p "$HOME/Projects"
@@ -38,26 +25,30 @@ mise bootstrap \
   --yes
 ```
 
-This command:
+Mise clones this repository into `~/Projects/dotfiles`, installs the declared packages,
+and checks out TPM and Catppuccin for Tmux. Before linking the dotfiles, the `pre-dotfiles`
+hook backs up existing files and uses Omarchy to install missing Node.js, Java, Go, and VS Code.
+It also sets Go's module cache to `~/.cache/go`.
 
-- clones this repository into `~/Projects/dotfiles`;
-- installs the declared Arch and AUR packages;
-- clones the Tmux and Omarchy plugin repositories;
-- backs up existing configuration files;
-- installs Herdr App when needed;
-- installs VS Code through Omarchy when needed;
-- installs Node.js, Java, and Go through Omarchy when needed;
-- configures Go's module cache under `~/.cache`;
-- replaces the managed files with symlinks into this repository;
-- removes the preinstalled Basecamp, HEY, and WhatsApp web-app launchers and the WhatsApp Slim browser extension;
-- creates the OMAwarden UWSM environment file;
-- enables and starts Syncthing as a user service;
-- configures the MX Mechanical Mini's Dictation, Emoji, Mic Mute, and Screen Capture keys and enables OpenLogi's agent;
-- starts browser-based GitHub authentication when needed; and
-- adds the dotfile aliases and functions to `~/.bashrc` if they are not already present.
+Use `--force-dotfiles` on a fresh Omarchy installation to replace conflicting files with
+symlinks into the checkout. The backup hook runs before those files are replaced.
 
-`--force-dotfiles` is required on the first run because a fresh Omarchy installation already contains regular files at
-several managed paths. Those files are backed up before mise replaces them.
+After linking the dotfiles, the [bootstrap task](bin/bootstrap-finalize) completes the setup.
+
+- Sets the font to `CaskaydiaMono Nerd Font` and configures the OmaWarden SSH agent socket
+  for UWSM sessions.
+- Adds the ripgrep config path and sources this repository's aliases and functions from `~/.bashrc`.
+- Enables and starts Syncthing as a user service and sets up the [OpenLogi agent](#openlogi-bindings).
+- Installs `open-java-format` under `~/.local/bin`, installs `jactionlint` globally with mise,
+  and installs OpenCode, Claude Code, and Codex through Omarchy.
+- Installs and enables the AI Usage Bar, Bitwarden, Spotify, AirQ, and FZF Omarchy plugins.
+- Installs the Microsoft web apps (Outlook, Word, Excel, PowerPoint, Teams, and OneDrive) and
+  HR Puls, and points their launchers at the separate Chrome profile `~/.config/google-chrome-garmin`.
+- Removes the Basecamp, HEY, and WhatsApp web app launchers and removes the WhatsApp Slim
+  extension from the Chromium and Chrome flags files.
+- Runs `omarchy setup security sshd --gh-keys sgruendel` last if `sshd.service` is disabled or inactive.
+  This authorizes the GitHub account's public keys for incoming SSH, disables SSH password login,
+  and opens the SSH port if UFW is installed.
 
 ### 3. Verify and reload
 
@@ -74,8 +65,10 @@ omarchy restart shell
 ```
 
 Open a new terminal afterward so Readline and other shell-related settings are reloaded.
+`mise bootstrap status --missing` checks the resources declared in `mise.toml`. Check the
+bootstrap run's output for errors from the hooks and final task.
 
-### 4. Switch the Git remote to SSH
+### 4. Switch the Git remote to SSH (optional)
 
 Bootstrap clones this repository over HTTPS. To push using your GitHub SSH key,
 switch the checkout's `origin` to SSH.
@@ -86,26 +79,22 @@ git remote set-url origin git@github.com:sgruendel/dotfiles.git
 git remote get-url origin
 ```
 
-This sets `url = git@github.com:sgruendel/dotfiles.git` under `[remote "origin"]`
-in `.git/config`.
-OpenLogi bindings are defined in `openlogi/bindings.toml` for the physical MX Mechanical Mini
-(`serial:2511scv1mvs8`): Dictation runs `omarchy dictation toggle`, Emoji runs
-`omarchy menu emoji`, Mic Mute runs `omarchy audio input mute`, and Screen Capture runs
-`omarchy capture screenshot`. For another keyboard,
-replace the device key with its physical key from `~/.config/openlogi/config.toml`.
-Bootstrap appends `openlogi/bindings.toml` directly to the local config when this keyboard
-has no bindings section yet. It creates a config on fresh installs and backs up existing
-configs as `config.toml.before-bootstrap.*` before appending. If the keyboard already has
-any bindings, Bootstrap leaves them untouched; edit those bindings in OpenLogi or its config.
-The bootstrap task restarts the agent to apply changes.
-Run Bootstrap from a terminal in your Hyprland session: it imports the current
-`HYPRLAND_INSTANCE_SIGNATURE` and `XDG_RUNTIME_DIR` into the systemd user manager before
-starting OpenLogi. These values belong to the current session and are not stored in dotfiles.
+## OpenLogi bindings
+
+The [OpenLogi bindings](openlogi/bindings.toml) target the MX Mechanical Mini with device key
+`serial:2511scv1mvs8`. The Dictation, Emoji, Mic Mute, and Screen Capture keys run the corresponding
+Omarchy commands.
+
+Bootstrap creates the local config if needed and appends the bindings only when the device has
+no bindings section. To change existing bindings or configure a different keyboard, edit them
+in OpenLogi or in `~/.config/openlogi/config.toml` using the device key listed there.
+Bootstrap imports `HYPRLAND_INSTANCE_SIGNATURE` and `XDG_RUNTIME_DIR` into the systemd user
+manager when both are available, then enables and restarts `openlogi-agent.service`.
 
 ## Preview before applying
 
-`mise bootstrap --from --dry-run` does not clone a missing checkout. To inspect the complete plan before changing
-anything, clone the repository first:
+Clone the repository first to preview the configured changes. If the checkout is missing,
+`mise bootstrap --dry-run --from <url>` only prints the clone command.
 
 ```bash
 mkdir -p "$HOME/Projects"
@@ -114,8 +103,10 @@ cd "$HOME/Projects/dotfiles"
 
 mise trust
 mise bootstrap --dry-run --force-dotfiles
-mise bootstrap --force-dotfiles --yes
 ```
+
+The dry run prints the hook and task commands. See `bin/bootstrap-finalize` for the steps
+performed by the final task. To apply from this checkout, run `mise bootstrap --force-dotfiles --yes`.
 
 ## Backups
 
@@ -125,12 +116,16 @@ The `pre-dotfiles` hook copies existing files that are about to be replaced into
 ~/.local/state/dotfiles/bootstrap-backups/
 ```
 
-It preserves the original paths and metadata. Symlinks that already point into this checkout are skipped, so normal
-repeated Bootstrap runs do not create redundant backups.
+The hook uses `$XDG_STATE_HOME` when set. It preserves paths relative to your home directory
+and file metadata, and skips symlinks that already point into this checkout.
+
+The final task also saves adjacent `*.before-bootstrap.*` backups before appending OpenLogi
+bindings or editing Chromium or Chrome flags.
 
 ## Updating
 
-To update the dotfiles, plugin repositories, and declared packages:
+Pull the latest dotfiles, then refresh package metadata, update the declared Tmux repositories,
+and apply the configuration again.
 
 ```bash
 cd "$HOME/Projects/dotfiles"
@@ -139,8 +134,9 @@ mise bootstrap --update --yes
 mise bootstrap status --missing
 ```
 
-The Bootstrap task is safe to run repeatedly. Use `--force-dotfiles` again only when intentionally replacing a new
-conflicting regular file; the backup hook will preserve that file first.
+Add `--upgrade` to upgrade already installed packages and mise-managed tools as well.
+Bootstrap reruns the hooks and final task. Use `--force-dotfiles` again only when intentionally
+replacing a conflicting file. The backup hook saves it first.
 
 If newly installed shell plugins do not appear, force plugin discovery with:
 
