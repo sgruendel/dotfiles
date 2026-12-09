@@ -41,11 +41,21 @@
             {
               "name": "Olathe",
               "zone": "America/Chicago",
-              "region": "Kansas, US",
               "lat": 38.8814,
               "lon": -94.81913,
+              "region": "Kansas, US",
               "people": [
                 "@garmin"
+              ]
+            },
+            {
+              "name": "Singapore",
+              "zone": "Asia/Singapore",
+              "lat": 1.28967,
+              "lon": 103.85007,
+              "region": "SG",
+              "people": [
+                "@hunvreus"
               ]
             },
             {
