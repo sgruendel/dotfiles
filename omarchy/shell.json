@@ -74,7 +74,8 @@
               "name": "New York",
               "zone": "America/New_York"
             }
-          ]
+          ],
+          "units": "C"
         },
         {
           "id": "omarchy.weather"
