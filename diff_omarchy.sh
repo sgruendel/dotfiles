@@ -4,8 +4,10 @@
 BASE=~/Projects/github/omarchy-quattro/config/
 
 for c in omarchy/*; do
-  o=${BASE}omarchy/${c#*/}
-  delta "$c" "$o"
+  if [ "${c#*/}" != "icons" ]; then
+    o=${BASE}omarchy/${c#*/}
+    delta "$c" "$o"
+  fi
 done
 
 for c in hypr/*.lua; do

@@ -21,8 +21,10 @@ check_symlink_and_exists() {
 }
 
 for c in omarchy/*; do
-  o=${BASE}omarchy/${c#*/}
-  check_symlink_and_exists "$o"
+  if [ "${c#*/}" != "icons" ]; then
+    o=${BASE}omarchy/${c#*/}
+    check_symlink_and_exists "$o"
+  fi
 done
 
 for c in hypr/*.lua; do
