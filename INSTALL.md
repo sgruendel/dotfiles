@@ -72,6 +72,18 @@ New-Item -ItemType SymbolicLink -Path .psmux.conf -Target $HOME\Projects\dotfile
 git clone https://github.com/psmux/psmux-plugins.git "$env:TEMP\psmux-plugins" ; Copy-Item "$env:TEMP\psmux-plugins\ppm" "$env:USERPROFILE\.psmux\plugins\ppm" -Recurse ; Remove-Item "$env:TEMP\psmux-plugins" -Recurse -Force
 ```
 
+For herdr, `cd` to `$HOME\AppData\Roaming\herdr`
+
+```powershell
+New-Item -ItemType SymbolicLink -Path config.toml -Target $HOME\Projects\dotfiles\herdr\config.toml
+```
+
+For herdr-app, `cd` to `$HOME\.config\herdr-app`
+
+```powershell
+New-Item -ItemType SymbolicLink -Path keys.json -Target $HOME\Projects\dotfiles\herdr-app\keys.json
+```
+
 For VS Code, `cd` to `$HOME\AppData\Roaming\Code\User`
 
 ```powershell
