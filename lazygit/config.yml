@@ -1,3 +1,6 @@
+# lazygit is updated via pacman, so don't show the update reminder at startup
+update:
+  method: never
 os:
   editPreset: nvim
 # use delta, see https://github.com/dandavison/delta
