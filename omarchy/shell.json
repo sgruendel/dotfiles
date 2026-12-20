@@ -98,6 +98,11 @@
           "id": "omarchy.tray"
         },
         {
+          "id": "io.github.kristoferlund.webcam",
+          "device": "/dev/video0",
+          "resolution": "1920x1080"
+        },
+        {
           "id": "omarchy.camera"
         },
         {
