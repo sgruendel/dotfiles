@@ -40,8 +40,9 @@ After linking the dotfiles, the [bootstrap task](bin/bootstrap-finalize) complet
 - Adds the ripgrep config path and sources this repository's aliases and functions from `~/.bashrc`.
 - Enables and starts Syncthing as a user service and sets up the [OpenLogi agent](#openlogi-bindings).
 - Installs `open-java-format` under `~/.local/bin`, installs `jactionlint` globally with mise,
-  and installs OpenCode, Claude Code, and Codex through Omarchy.
-- Installs and enables the AI Usage Bar, Bitwarden, Spotify, AirQ, and FZF Omarchy plugins.
+  and installs OpenCode, Claude Code, Codex, Herdr, and T3 Code through Omarchy.
+- Installs and enables the AI Usage Bar, Webcam Controls, Bitwarden, Spotify, AirQ, and FZF Omarchy
+  plugins.
 - Installs the Microsoft web apps (Outlook, Word, Excel, PowerPoint, Teams, and OneDrive) and
   HR Puls, and points their launchers at the separate Chrome profile `~/.config/google-chrome-garmin`.
 - Removes the Basecamp, HEY, and WhatsApp web app launchers and removes the WhatsApp Slim
@@ -88,8 +89,7 @@ Omarchy commands.
 Bootstrap creates the local config if needed and appends the bindings only when the device has
 no bindings section. To change existing bindings or configure a different keyboard, edit them
 in OpenLogi or in `~/.config/openlogi/config.toml` using the device key listed there.
-Bootstrap imports `HYPRLAND_INSTANCE_SIGNATURE` and `XDG_RUNTIME_DIR` into the systemd user
-manager when both are available, then enables and restarts `openlogi-agent.service`.
+Bootstrap also enables and restarts `openlogi-agent.service`.
 
 ## Preview before applying
 

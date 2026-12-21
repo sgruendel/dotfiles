@@ -18,3 +18,22 @@ omarchy plugin add https://github.com/akitaonrails/ai-usagebar.git --enable
 ```bash
 omarchy plugin add https://github.com/stappmus/Omarchy-Spotify.git --enable
 ```
+
+## <https://github.com/kristoferlund/omarchy-webcam>
+
+```bash
+omarchy plugin add https://github.com/kristoferlund/omarchy-webcam.git --enable
+```
+
+## <https://github.com/omawarden/omarchy-bitwarden-plugin>
+
+```bash
+omarchy pkg aur add omawarden-bin
+omarchy plugin add https://github.com/omawarden/omarchy-bitwarden-plugin --enable
+```
+
+## <https://github.com/sgruendel/omarchy-fzf>
+
+```bash
+omarchy plugin add https://github.com/sgruendel/omarchy-fzf.git --enable
+```
