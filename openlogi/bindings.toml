@@ -8,4 +8,4 @@ RunShellCommand = "omarchy menu emoji"
 RunShellCommand = "omarchy capture screenshot"
 
 [devices."serial:2511scv1mvs8".bindings.KeyMicMute]
-RunShellCommand = "omarchy audio input mute"
+RunShellCommand = "omarchy audio input mute && omarchy audio mv7plus mute toggle"
