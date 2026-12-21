@@ -39,10 +39,6 @@ configure_openlogi() {
     fi
   ) 9> "$config.lock"
 
-  # Pass the current Hyprland session to systemd before starting the agent.
-  if [[ -n ${HYPRLAND_INSTANCE_SIGNATURE:-} && -n ${XDG_RUNTIME_DIR:-} ]]; then
-    systemctl --user import-environment HYPRLAND_INSTANCE_SIGNATURE XDG_RUNTIME_DIR
-  fi
   systemctl --user enable openlogi-agent.service
   systemctl --user restart openlogi-agent.service
 }
