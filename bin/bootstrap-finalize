@@ -138,6 +138,14 @@ install_garmin_webapps() {
   done
 }
 
+install_webapps() {
+  if [[ ! -f "$HOME/.local/share/applications/OpenTodo.desktop" ]]; then
+    omarchy webapp install OpenTodo \
+      https://opentodo.instapods.app \
+      https://opentodo.instapods.app/apple-touch-icon.png
+  fi
+}
+
 remove_unused_webapps() {
   local webapp
 
@@ -179,6 +187,7 @@ main() {
   install_garmin_webapps
   install_omarchy_plugins
 
+  install_webapps
   remove_unused_webapps
   remove_whatsapp_slim
 

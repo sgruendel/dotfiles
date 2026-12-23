@@ -45,6 +45,7 @@ After linking the dotfiles, the [bootstrap task](bin/bootstrap-finalize) complet
   plugins.
 - Installs the Microsoft web apps (Outlook, Word, Excel, PowerPoint, Teams, and OneDrive) and
   HR Puls, and points their launchers at the separate Chrome profile `~/.config/google-chrome-garmin`.
+- Installs the [OpenTodo](https://opentodo.instapods.app) web app, using the default browser profile.
 - Removes the Basecamp, HEY, and WhatsApp web app launchers and removes the WhatsApp Slim
   extension from the Chromium and Chrome flags files.
 - Runs `omarchy setup security sshd --gh-keys sgruendel` last if `sshd.service` is disabled or inactive.
