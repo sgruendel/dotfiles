@@ -89,6 +89,7 @@ install_omarchy_plugins() {
     https://github.com/kristoferlund/omarchy-webcam.git \
     https://github.com/omawarden/omarchy-bitwarden-plugin \
     https://github.com/stappmus/Omarchy-Spotify.git \
+    https://github.com/sgruendel/omarchy-agents-history.git \
     https://github.com/sgruendel/omarchy-airq.git \
     https://github.com/sgruendel/omarchy-fzf.git; do
     omarchy plugin add "$plugin" --enable --yes

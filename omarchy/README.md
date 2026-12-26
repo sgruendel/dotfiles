@@ -37,3 +37,9 @@ omarchy plugin add https://github.com/omawarden/omarchy-bitwarden-plugin --enabl
 ```bash
 omarchy plugin add https://github.com/sgruendel/omarchy-fzf.git --enable
 ```
+
+## <https://github.com/sgruendel/omarchy-agents-history>
+
+```bash
+omarchy plugin add https://github.com/sgruendel/omarchy-agents-history.git --enable
+```
